@@ -13,11 +13,11 @@ import NavBar from './Components/NavBar';
 function App() {
   return (
     <div className="App relative">
-      <NavBar />
       <Routes>
         <Route path='/' element={<Login />} />
         <Route path='/signup' element={<SignUp />} />
         <Route path='/protected' element={<Protected />}>
+          <NavBar />
           <Route path='/dashboard' element={<Dashboard />} />
           <Route path='/resetpassword' element={<ResetPassword />} />
           <Route path='/profile' element={<Profile />} />
