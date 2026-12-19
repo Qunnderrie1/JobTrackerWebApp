@@ -20,6 +20,9 @@ const Login = () => {
     const [password, setPassword] = useState("");
     const [rememberMe, setRememberMe] = useState(false);
 
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
     const handleSubmit = (e) => {
         e.preventDefault();
 
