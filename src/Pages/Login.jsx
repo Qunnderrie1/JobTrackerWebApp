@@ -3,106 +3,215 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux';
 import { loginFailed, loginUser, logoutUser, gettingCredentials } from '../Slices/UserSlice.js'
+import {
+    BriefcaseBusiness,
+    Mail,
+    LockKeyhole,
+    Eye,
+    EyeOff,
+    ArrowRight,
+    UserRoundPlus,
+} from "lucide-react";
 
-function Login() {
 
-
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
-
-
-
-    const navigate = useNavigate();
-
-    const dispatch = useDispatch();
-
-    const { errorMsg, isLoading } = useSelector((state) => state.user)
+const Login = () => {
+    const [showPassword, setShowPassword] = useState(false);
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [rememberMe, setRememberMe] = useState(false);
 
     const handleSubmit = (e) => {
         e.preventDefault();
 
-    }
-
-    console.log(isLoading)
-
-    const handleLogin = () => {
-
-        console.log("Loggin user....")
-
-        if (!email && !password) {
-            return alert("Please enter in a value")
-        }
-        axios.post("https://jobtrackerbackend-5ovy.onrender.com/user/login", {
-            email: email,
-            password: password
-        }, { withCredentials: true }).then((res) => {
-            // Loading user credentials
-            dispatch(gettingCredentials())
-            if (res.data) {
-                // Login user in
-                dispatch(loginUser(res.data))
-                navigate('/dashboard')
-                console.log(res.data)
-
-            }
-
-
-        }
-            // If login failed
-        ).catch(() => console.log(dispatch(loginFailed())))
-
-    }
-
-
-    const handleForgotPassword = () => {
-
-    }
+        // Connect your authentication API here.
+    };
 
     return (
-        <div className='flex bg-white login relative '>
+        <div className="container">
+            <div className="w-full flex flex-col mt-40 justify-center max-w-lg mx-auto bg-white rounded-3xl
+                    border border-slate-100 shadow-xl shadow-indigo-100
+                    p-6 sm:p-10">
 
-            <img />
-            <div className='container h-[100vh] flex items-center justify-center '>
-                <form onSubmit={handleSubmit} className='w-[500px] h-fit pb-10 bg-white rounded-lg  px-8 '>
-                    <div className=' py-4'>
-                        <div className='flex flex-col py-[20px]'>
-                            <div className='flex justify-center h-fit gap-2 '>
-                                <div className='bg-indigo-600 w-[6px] h-[40px] rounded-full'></div>
-                                <div className='bg-indigo-600 w-[6px] h-[30px] rounded-full'></div>
-                                <div className='bg-indigo-600 w-[6px] h-[20px] rounded-full'></div>
+                {/* Logo */}
+                <div className="flex items-center justify-center gap-3 mb-8">
+                    <BriefcaseBusiness
+                        size={42}
+                        className="text-violet-700"
+                        strokeWidth={2.5}
+                    />
 
-                            </div>
-                            <div>
-                                <p className='font-bold text-2xl  text-indigo-900'>JobTracker</p>
-                            </div>
-                        </div>
+                    <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                        Job<span className="text-violet-700">Tracker</span>
+                    </h1>
+                </div>
+
+                {/* Heading */}
+                <div className="text-center mb-8">
+                    <h2 className="text-3xl font-bold text-slate-900">
+                        Welcome Back!
+                    </h2>
+
+                    <p className="text-slate-500 mt-2 text-sm">
+                        Sign in to your account to continue.
+                    </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+
+                    {/* Email */}
+                    <div className="relative">
+                        <Mail
+                            size={20}
+                            className="absolute left-4 top-1/2 -translate-y-1/2
+                       text-slate-400"
+                        />
+
+                        <input
+                            type="email"
+                            aria-label="Email address"
+                            placeholder="Email Address"
+                            autoComplete="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                            className="w-full rounded-xl border border-slate-300
+                       bg-slate-50 py-3.5 pl-12 pr-4 text-slate-800
+                       placeholder:text-slate-400 outline-none
+                       focus:border-violet-500 focus:ring-4
+                       focus:ring-violet-100 transition"
+                        />
                     </div>
-                    <div>
-                        <p className='text-3xl  font-semibold text-center text-gray-700 mt-[20px] '>Welcome!</p>
-                        <p className='text-center font-normal text-gray-700 text-[14px] '>Sign in to your account.</p>
+
+                    {/* Password */}
+                    <div className="relative">
+                        <LockKeyhole
+                            size={20}
+                            className="absolute left-4 top-1/2 -translate-y-1/2
+                       text-slate-400"
+                        />
+
+                        <input
+                            type={showPassword ? "text" : "password"}
+                            aria-label="Password"
+                            placeholder="Password"
+                            autoComplete="current-password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                            className="w-full rounded-xl border border-slate-300
+                       bg-slate-50 py-3.5 pl-12 pr-12 text-slate-800
+                       placeholder:text-slate-400 outline-none
+                       focus:border-violet-500 focus:ring-4
+                       focus:ring-violet-100 transition"
+                        />
+
+                        <button
+                            type="button"
+                            aria-label={showPassword ? "Hide password" : "Show password"}
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="absolute right-4 top-1/2 -translate-y-1/2
+                       text-slate-400 hover:text-violet-700 transition"
+                        >
+                            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                        </button>
                     </div>
 
-                    {
-                        errorMsg ? <div className='mt-4'>
-                            <p className='text-red-900 bg-red-200 py-2 text-[12px]'>Username or Password was incorrect, please try again.</p>
-                        </div> : <p></p>
-                    }
+                    {/* Remember Me & Forgot Password */}
+                    <div className="flex flex-wrap items-center justify-between
+                        gap-3 text-sm">
 
-                    <div className='mt-[60px] flex flex-col gap-8'>
-                        <input onChange={(e) => setEmail(e.target.value)} value={email} className='form-control' placeholder='Email Address' />
-                        <input type='password' onChange={(e) => setPassword(e.target.value)} value={password} className='form-control' placeholder='Password' />
-                    </div>
-                    <button onClick={handleLogin} className='mt-14 bg-indigo-600 w-full py-2 text-white font-semibold rounded-md'>Login</button>
-                    {/* <Link to="/resetpassword" className='text-center mt-8 text-[14px] text-indigo-500'>Forgot Password?</Link> */}
+                        <label className="flex items-center gap-2 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={rememberMe}
+                                onChange={(e) => setRememberMe(e.target.checked)}
+                                className="w-4 h-4 rounded accent-violet-700"
+                            />
 
-                    <div className='mt-16'>
-                        <p className='text-[14px]'>Don't have an account? <Link to='https://jobtrackerwebapp.onrender.com/signup' className='text-indigo-600 font-semibold'>Sign Up</Link></p>
+                            <span className="font-medium text-slate-600">
+                                Remember me
+                            </span>
+                        </label>
+
+                        <a
+                            href="/forgot-password"
+                            className="font-semibold text-violet-700 hover:underline"
+                        >
+                            Forgot your password?
+                        </a>
                     </div>
+
+                    {/* Login Button */}
+                    <button
+                        type="submit"
+                        className="w-full flex items-center justify-center gap-3
+                     rounded-xl bg-gradient-to-r from-violet-600
+                     to-indigo-800 py-3.5 text-white font-semibold
+                     text-lg shadow-lg shadow-violet-200
+                     hover:from-violet-700 hover:to-indigo-900
+                     hover:shadow-xl active:scale-[0.98]
+                     transition-all duration-300"
+                    >
+                        Login
+                        <ArrowRight size={20} />
+                    </button>
+
                 </form>
+
+                {/* Divider */}
+                <div className="flex items-center gap-4 my-7">
+                    <div className="flex-1 h-px bg-slate-200"></div>
+
+                    <span className="text-sm text-slate-400">or</span>
+
+                    <div className="flex-1 h-px bg-slate-200"></div>
+                </div>
+
+                {/* Create Account */}
+                <a
+                    href="/signup"
+                    className="w-full flex items-center justify-center gap-3
+                   rounded-xl border border-violet-600 py-3.5
+                   text-violet-700 font-semibold
+                   hover:bg-violet-50 transition-all duration-300"
+                >
+                    <UserRoundPlus size={20} />
+                    Create an Account
+                </a>
 
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default Login
+export default Login;
+
+
+
+// const handleLogin = () => {
+
+//     console.log("Loggin user....")
+
+//     if (!email && !password) {
+//         return alert("Please enter in a value")
+//     }
+//     axios.post("https://jobtrackerbackend-5ovy.onrender.com/user/login", {
+//         email: email,
+//         password: password
+//     }, { withCredentials: true }).then((res) => {
+//         // Loading user credentials
+//         dispatch(gettingCredentials())
+//         if (res.data) {
+//             // Login user in
+//             dispatch(loginUser(res.data))
+//             navigate('/dashboard')
+//             console.log(res.data)
+
+//         }
+
+
+//     }
+//         // If login failed
+//     ).catch(() => console.log(dispatch(loginFailed())))
+
+// }

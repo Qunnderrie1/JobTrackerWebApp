@@ -7,21 +7,19 @@ import SignUp from './Pages/SignUp';
 import Profile from './Pages/Profile';
 import ResetPassword from './Pages/ResetPassword';
 import NotFound from './Pages/NotFound';
-
+import NavBar from './Components/NavBar';
 
 function App() {
   return (
     <div className="App relative">
-
+      <NavBar />
       <Routes>
         <Route path='/' element={<Login />} />
         <Route path='/signup' element={<SignUp />} />
-        <Route element={<Protected />} >
-          <Route path='/dashboard' element={<Dashboard />} />
-          <Route path='/resetpassword' element={<ResetPassword />} />
-          <Route path='/profile' element={<Profile />} />
-          <Route path='*' element={<NotFound />} />
-        </Route>
+        <Route path='/dashboard' element={<Dashboard />} />
+        <Route path='/resetpassword' element={<ResetPassword />} />
+        <Route path='/profile' element={<Profile />} />
+        <Route path='*' element={<NotFound />} />
         <Route />
       </Routes>
     </div>
