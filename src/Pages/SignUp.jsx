@@ -46,7 +46,7 @@ function SignUp() {
         }
 
         axios.post(
-            "https://jobtrackerbackend-5ovy.onrender.com/user/new",
+            "https://job-tracker-backend-ashy.vercel.app/user/new",
             {
                 username: username,
                 password: password,

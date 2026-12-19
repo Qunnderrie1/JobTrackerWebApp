@@ -9,6 +9,7 @@ import ResetPassword from './Pages/ResetPassword';
 import NotFound from './Pages/NotFound';
 import NavBar from './Components/NavBar';
 
+
 function App() {
   return (
     <div className="App relative">
@@ -16,10 +17,12 @@ function App() {
       <Routes>
         <Route path='/' element={<Login />} />
         <Route path='/signup' element={<SignUp />} />
-        <Route path='/dashboard' element={<Dashboard />} />
-        <Route path='/resetpassword' element={<ResetPassword />} />
-        <Route path='/profile' element={<Profile />} />
-        <Route path='*' element={<NotFound />} />
+        <Route path='/protected' element={<Protected />}>
+          <Route path='/dashboard' element={<Dashboard />} />
+          <Route path='/resetpassword' element={<ResetPassword />} />
+          <Route path='/profile' element={<Profile />} />
+          <Route path='*' element={<NotFound />} />
+        </Route>
         <Route />
       </Routes>
     </div>

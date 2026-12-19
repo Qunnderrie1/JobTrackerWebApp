@@ -25,7 +25,7 @@ function Profile() {
     // Your existing logout function
     const handleLogout = () => {
         axios.post(
-            `https://jobtrackerbackend-5ovy.onrender.com/user/logout`,
+            `https://job-tracker-backend-ashy.vercel.app/user/logout`,
             { withCredentials: true }
         )
             .then(() => console.log("User has logout"))
@@ -38,7 +38,7 @@ function Profile() {
     // Your existing delete account function
     const handleDeleteAccount = () => {
         axios.delete(
-            `https://jobtrackerbackend-5ovy.onrender.com/user/delete`,
+            `https://job-tracker-backend-ashy.vercel.app/user/delete`,
             { withCredentials: true }
         )
             .then((res) => console.log(res.data))

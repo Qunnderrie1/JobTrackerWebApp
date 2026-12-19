@@ -71,7 +71,7 @@ function Dashboard() {
     // Get all jobs
     useEffect(() => {
         axios.get(
-            'https://jobtrackerbackend-5ovy.onrender.com/jobs',
+            'https://job-tracker-backend-ashy.vercel.app/jobs',
             { withCredentials: true }
         )
             .then((res) => setJobs(res.data))
@@ -85,7 +85,7 @@ function Dashboard() {
     // Create a new job
     const handleNewJob = () => {
         axios.post(
-            'https://jobtrackerbackend-5ovy.onrender.com/jobs',
+            'https://job-tracker-backend-ashy.vercel.app/jobs',
             {
                 jobTitle: jobApp.jobTitle,
                 companyName: jobApp.companyName,
@@ -116,7 +116,7 @@ function Dashboard() {
     const handleSaveChanges = () => {
 
         axios.put(
-            `https://jobtrackerbackend-5ovy.onrender.com/jobs/${job}`,
+            `https://job-tracker-backend-ashy.vercel.app/jobs/${job}`,
             {
                 jobTitle: updateJob.jobTitle,
                 companyName: updateJob.companyName,
@@ -140,7 +140,7 @@ function Dashboard() {
         setOpenUpdateModal(true);
 
         axios.get(
-            `https://jobtrackerbackend-5ovy.onrender.com/jobs/${id}`,
+            `https://job-tracker-backend-ashy.vercel.app/jobs/${id}`,
             { withCredentials: true }
         )
             .then((res) => setUpdateJob(res.data[0]))
@@ -154,7 +154,7 @@ function Dashboard() {
     const handleDeleteJob = (id) => {
 
         axios.delete(
-            `https://jobtrackerbackend-5ovy.onrender.com/jobs/${id}`,
+            `https://job-tracker-backend-ashy.vercel.app/jobs/${id}`,
             { withCredentials: true }
         )
             .then(() => console.log("Job has been deleted"))

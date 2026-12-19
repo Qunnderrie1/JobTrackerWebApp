@@ -26,6 +26,36 @@ const Login = () => {
         // Connect your authentication API here.
     };
 
+
+
+    const handleLogin = () => {
+
+        console.log("Loggin user....")
+
+        if (!email && !password) {
+            return alert("Please enter in a value")
+        }
+        axios.post("https://job-tracker-backend-ashy.vercel.app/user/login", {
+            email: email,
+            password: password
+        }, { withCredentials: true }).then((res) => {
+            // Loading user credentials
+            dispatch(gettingCredentials())
+            if (res.data) {
+                // Login user in
+                dispatch(loginUser(res.data))
+                navigate('/dashboard')
+                console.log(res.data)
+
+            }
+
+
+        }
+            // If login failed
+        ).catch(() => console.log(dispatch(loginFailed())))
+
+    }
+
     return (
         <div className="container">
             <div className="w-full flex flex-col mt-40 justify-center max-w-lg mx-auto bg-white rounded-3xl
@@ -143,6 +173,7 @@ const Login = () => {
 
                     {/* Login Button */}
                     <button
+                        onClick={handleLogin}
                         type="submit"
                         className="w-full flex items-center justify-center gap-3
                      rounded-xl bg-gradient-to-r from-violet-600
@@ -186,32 +217,3 @@ const Login = () => {
 
 export default Login;
 
-
-
-// const handleLogin = () => {
-
-//     console.log("Loggin user....")
-
-//     if (!email && !password) {
-//         return alert("Please enter in a value")
-//     }
-//     axios.post("https://jobtrackerbackend-5ovy.onrender.com/user/login", {
-//         email: email,
-//         password: password
-//     }, { withCredentials: true }).then((res) => {
-//         // Loading user credentials
-//         dispatch(gettingCredentials())
-//         if (res.data) {
-//             // Login user in
-//             dispatch(loginUser(res.data))
-//             navigate('/dashboard')
-//             console.log(res.data)
-
-//         }
-
-
-//     }
-//         // If login failed
-//     ).catch(() => console.log(dispatch(loginFailed())))
-
-// }
