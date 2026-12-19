@@ -54,7 +54,6 @@ function SignUp() {
             }
         ).then((res) => {
             dispatch(creatingUser());
-
             if (res.data) {
                 dispatch(signUpSuccess());
                 navigate("/");
