@@ -870,7 +870,7 @@ function Dashboard() {
 
                                                 <td className="px-5 py-5">
 
-                                                    {/^https?:\/\//i.test(item.link || "") ? (
+                                                    {(item.link) ? (
                                                         <a
                                                             href={item.link}
                                                             target="_blank"

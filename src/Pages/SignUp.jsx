@@ -213,14 +213,7 @@ function SignUp() {
                     {/* Sign Up Button */}
                     <button
                         type="submit"
-                        disabled={isLoading}
-                        onClick={(e) => {
-                            if (!e.currentTarget.form.reportValidity()) {
-                                e.preventDefault();
-                                return;
-                            }
-                            handleSignUp();
-                        }}
+                        onClick={handleSignUp}
                         className="w-full flex items-center justify-center
                                gap-3 rounded-xl py-3.5
                                bg-gradient-to-r from-violet-600
