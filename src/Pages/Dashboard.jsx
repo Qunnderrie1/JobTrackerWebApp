@@ -497,16 +497,6 @@ function Dashboard() {
                         Profile
                     </Link>
 
-                    <Link
-                        to="/settings"
-                        onClick={() => setSidebarOpen(false)}
-                        className="flex items-center gap-2 px-5   py-4
-                                   rounded-xl text-slate-200
-                                   hover:bg-white/10 transition"
-                    >
-                        <Settings size={21} />
-                        Settings
-                    </Link>
 
                 </nav>
 
